@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BTM — Yo’l ovozi</title>
+<style>
+:root{--bg1:#eef4ff;--bg2:#fdf2f8;--card:#ffffff;--tx:#14213d;--mut:#5b6b8a;--line:#e2e8f5;--pri:#2563eb;--acc:#f59e0b;--ok:#16a34a;--sh:0 8px 24px rgba(37,99,235,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0b1220;--bg2:#1a1030;--card:#141c30;--tx:#eaf0ff;--mut:#9fb0d3;--line:#25304d;--pri:#60a5fa;--acc:#fbbf24;--ok:#4ade80;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0b1220;--bg2:#1a1030;--card:#141c30;--tx:#eaf0ff;--mut:#9fb0d3;--line:#25304d;--pri:#60a5fa;--acc:#fbbf24;--ok:#4ade80;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--pri),#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:22px}.stat small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rc{border:0;text-align:left;cursor:pointer;color:#fff;border-radius:20px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;font:inherit}
+.rc:hover{transform:translateY(-4px) scale(1.01)}
+.rc .em{font-size:46px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.rc::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.15)}
+.rc h3{margin:8px 0 2px;font-size:17px}.rc p{margin:0;font-size:13px;opacity:.9}
+.back{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 14px;cursor:pointer;font-size:14px;margin-bottom:14px}
+.hero{border-radius:22px;color:#fff;padding:22px;display:flex;gap:16px;align-items:center;margin-bottom:18px;box-shadow:var(--sh)}
+.hero .em{font-size:54px}.hero h2{margin:0;font-size:clamp(20px,4vw,28px)}.hero p{margin:4px 0 0;opacity:.92;font-size:14px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:40px 1fr auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.row.top{border:2px solid var(--acc);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 14%,var(--card)),var(--card))}
+.rank{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line);color:var(--tx)}
+.top .rank{background:var(--acc);color:#1f1300}
+.nm{font-weight:600}.badge{display:inline-block;margin-top:4px;font-size:12px;background:var(--acc);color:#1f1300;padding:2px 8px;border-radius:99px;font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#a855f7);border-radius:9px;transition:width .4s}
+.cnt{font-weight:700;font-size:18px;min-width:44px;text-align:right}.cnt small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.plus{width:44px;height:44px;border-radius:14px;border:0;background:var(--ok);color:#fff;font-size:26px;line-height:1;cursor:pointer;transition:transform .15s}
+.plus:hover{transform:scale(1.1)}.plus:active{transform:scale(.9)}
+.foot{margin-top:24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:12px}
+.reset{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:12px}
+@media(max-width:520px){.row{grid-template-columns:34px 1fr auto;}.row .cnt{display:none}.row .nm::after{content:attr(data-c)" ovoz";display:block;font-weight:400;font-size:12px;color:var(--mut)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>🛣️ <span>BTM — Yo’l ovozi</span></h1><p class="sub">Tumaningiz uchun ovoz bering: eng ko‘p ovoz olgan tumanda yo‘l birinchi bo‘lib asfalt qilinadi.</p></div>
+<button class="tbtn" id="th" title="Rejim">🌓</button>
+</header>
+<div id="app"></div>
+<div class="foot"><span>Ovozlar shu qurilmada saqlanadi.</span><button class="reset" id="rs">Ovozlarni tozalash</button></div>
+</div>
+<script>
+var D=[
+["Toshkent shahri","🏙️","#2563eb,#7c3aed","Bektemir,Chilonzor,Mirobod,Mirzo Ulug’bek,Olmazor,Sergeli,Shayxontohur,Uchtepa,Yakkasaroy,Yangihayot,Yashnobod,Yunusobod"],
+["Toshkent viloyati","🌄","#0ea5e9,#2563eb","Bekobod,Bo’stonliq,Bo’ka,Chinoz,Qibray,Ohangaron,Oqqo’rg’on,Parkent,Piskent,Quyi Chirchiq,O’rta Chirchiq,Yangiyo’l,Yuqori Chirchiq,Zangiota,Toshkent tumani"],
+["Samarqand","🕌","#0891b2,#2563eb","Bulung’ur,Ishtixon,Jomboy,Kattaqo’rg’on,Narpay,Nurobod,Oqdaryo,Pastdarg’om,Paxtachi,Payariq,Qo’shrabot,Samarqand tumani,Toyloq,Urgut"],
+["Buxoro","🕍","#d97706,#dc2626","Buxoro tumani,G’ijduvon,Jondor,Kogon,Olot,Peshku,Qorako’l,Qorovulbozor,Romitan,Shofirkon,Vobkent"],
+["Xorazm","🏺","#ea580c,#be185d","Bog’ot,Gurlan,Xonqa,Hazorasp,Xiva,Qo’shko’pir,Shovot,Urganch,Yangiariq,Yangibozor,Tuproqqal’a"],
+["Qoraqalpog’iston","🐪","#ca8a04,#ea580c","Amudaryo,Beruniy,Bo’zatov,Chimboy,Ellikqal’a,Kegeyli,Mo’ynoq,Nukus,Qanliko’l,Qorao’zak,Qo’ng’irot,Shumanay,Taxtako’prik,Taxiatosh,To’rtko’l,Xo’jayli"],
+["Navoiy","⛏️","#475569,#0f766e","Konimex,Karmana,Qiziltepa,Xatirchi,Navbahor,Nurota,Tomdi,Uchquduq,Zarafshon"],
+["Andijon","🌾","#16a34a,#0d9488","Andijon tumani,Asaka,Baliqchi,Bo’z,Buloqboshi,Izboskan,Jalaquduq,Xo’jaobod,Qo’rg’ontepa,Marhamat,Oltinko’l,Paxtaobod,Shahrixon,Ulug’nor"],
+["Farg’ona","🍇","#9333ea,#db2777","Oltiariq,Bag’dod,Beshariq,Buvayda,Dang’ara,Farg’ona tumani,Furqat,Qo’shtepa,Quva,Rishton,So’x,Toshloq,Uchko’prik,O’zbekiston,Yozyovon"],
+["Namangan","🍎","#e11d48,#f97316","Chortoq,Chust,Kosonsoy,Mingbuloq,Namangan tumani,Norin,Pop,To’raqo’rg’on,Uchqo’rg’on,Uychi,Yangiqo’rg’on"],
+["Jizzax","🏔️","#0d9488,#2563eb","Arnasoy,Baxmal,Do’stlik,Forish,G’allaorol,Sharof Rashidov,Mirzacho’l,Paxtakor,Yangiobod,Zafarobod,Zarbdor,Zomin"],
+["Sirdaryo","🌊","#0284c7,#14b8a6","Oqoltin,Boyovut,Guliston,Xovos,Mirzaobod,Sardoba,Sayxunobod,Sirdaryo tumani"],
+["Qashqadaryo","🐎","#b45309,#65a30d","Chiroqchi,Dehqonobod,G’uzor,Qamashi,Qarshi tumani,Koson,Kasbi,Kitob,Mirishkor,Muborak,Nishon,Shahrisabz,Yakkabog’,Ko’kdala"],
+["Surxondaryo","🍉","#dc2626,#f59e0b","Angor,Bandixon,Boysun,Denov,Jarqo’rg’on,Qiziriq,Qumqo’rg’on,Muzrabot,Oltinsoy,Sariosiyo,Sherobod,Sho’rchi,Termiz,Uzun"]
+];
+var V={},cur=null;
+try{V=JSON.parse(localStorage.getItem("btm_v")||"{}")}catch(e){V={}}
+function save(){try{localStorage.setItem("btm_v",JSON.stringify(V))}catch(e){}}
+function key(r,d){return D[r][0]+"|"+d}
+function dl(r){return D[r][3].split(",")}
+function rv(r){return dl(r).reduce(function(s,d){return s+(V[key(r,d)]||0)},0)}
+function col(r){var c=D[r][2].split(",");return "linear-gradient(135deg,"+c[0]+","+c[1]+")"}
+function home(){
+var tot=0,best=null,bn=0,br="";
+D.forEach(function(x,r){dl(r).forEach(function(d){var n=V[key(r,d)]||0;tot+=n;if(n>bn){bn=n;best=d;br=x[0]}})});
+var h='<div class="stats"><div class="stat"><b>'+tot+'</b><small>Jami ovozlar</small></div><div class="stat"><b>'+(best?best:"—")+'</b><small>'+(best?br+" · "+bn+" ovoz bilan yetakchi":"Hozircha yetakchi yo‘q")+'</small></div><div class="stat"><b>'+D.reduce(function(s,x,r){return s+dl(r).length},0)+'</b><small>Tumanlar soni</small></div></div><div class="grid">';
+D.forEach(function(x,r){h+='<button class="rc" style="background:'+col(r)+'" onclick="openR('+r+')"><span class="em">'+x[1]+'</span><span><h3>'+x[0]+'</h3><p>'+dl(r).length+' ta tuman · '+rv(r)+' ovoz</p></span></button>'});
+document.getElementById("app").innerHTML=h+"</div>";
+}
+function region(r){
+var ds=dl(r).map(function(d,i){return{d:d,i:i,n:V[key(r,d)]||0}});
+ds.sort(function(a,b){return b.n-a.n||a.i-b.i});
+var mx=ds[0].n||1;
+var h='<button class="back" onclick="goHome()">← Orqaga</button><div class="hero" style="background:'+col(r)+'"><span class="em">'+D[r][1]+'</span><div><h2>'+D[r][0]+'</h2><p>'+ds.length+' ta tuman · '+rv(r)+' ovoz. Tuman yonidagi + tugmasini bosib ovoz bering.</p></div></div><div class="list">';
+ds.forEach(function(o,k){
+var top=k===0&&o.n>0;
+h+='<div class="row'+(top?' top':'')+'"><div class="rank">'+(k+1)+'</div><div><div class="nm" data-c="'+o.n+'">'+o.d+'</div>'+(top?'<span class="badge">🛣️ Yo‘l birinchi bo‘lib asfalt qilinadi</span>':'')+'<div class="bar"><i style="width:'+Math.round(o.n/mx*100)+'%"></i></div></div><div class="cnt">'+o.n+'<small>ovoz</small></div><button class="plus" aria-label="Ovoz berish" onclick="vote('+r+','+o.i+')">+</button></div>';
+});
+document.getElementById("app").innerHTML=h+"</div>";
+}
+function openR(r){cur=r;region(r);window.scrollTo(0,0)}
+function goHome(){cur=null;home();window.scrollTo(0,0)}
+function vote(r,i){var k=key(r,dl(r)[i]);V[k]=(V[k]||0)+1;save();var y=window.scrollY;region(r);window.scrollTo(0,y)}
+document.getElementById("rs").onclick=function(){if(confirm("Barcha ovozlar o‘chirilsinmi?")){V={};save();cur===null?home():region(cur)}};
+document.getElementById("th").onclick=function(){var d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";d.setAttribute("data-theme",dark?"light":"dark")};
+home();
+</script>
+</body>
+</html>
